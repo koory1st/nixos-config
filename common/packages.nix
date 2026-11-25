@@ -1,0 +1,23 @@
+{ pkgs, ... }:
+{
+  imports = [
+    ./fish.nix
+    ./direnv.nix
+    ./git.nix
+    ./jj.nix
+    ./nvim.nix
+    ./ssh.nix
+    ./tmux.nix
+    ./pi.nix
+  ];
+
+  home.packages = with pkgs; [
+    ripgrep fd jq yq tree unzip
+    btop
+    nodejs_26        # 全局默认 node，项目里由 direnv 覆盖
+    pnpm
+    python3
+    jujutsu          # jj —— git 兼容的 DVCS
+  ];
+}
+
