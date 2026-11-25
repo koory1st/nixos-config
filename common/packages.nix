@@ -3,6 +3,7 @@
   imports = [
     ./fish.nix
     ./direnv.nix
+    ./font.nix
     ./git.nix
     ./jj.nix
     ./nvim.nix
