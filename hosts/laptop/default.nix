@@ -1,0 +1,13 @@
+{ ... }:
+{
+  imports = [
+    ./hardware.nix
+    ./network.nix
+    ../../modules/users.nix
+    ../../modules/ssh.nix
+  ];
+
+  nixpkgs.hostPlatform = "x86_64-linux";
+  system.stateVersion = "26.05";      # 只设一次
+}
+

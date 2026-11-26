@@ -1,0 +1,88 @@
+{ pkgs, ... }:
+{
+  home.packages = with pkgs; [
+    tlp # 笔记本电源管理
+    xwayland-satellite
+  ];   
+  programs.niri.enable = true;
+  programs.niri.settings = {
+    input.keyboard.xkb.layout = "us";
+
+    # niri 启动时自动运行的程序（黑屏的直接原因就是少了这些 + 下面的快捷键）
+    spawn-at-startup = [
+      { argv = [ "waybar" ]; }             # 状态栏
+      { argv = [ "mako" ]; }               # 通知 daemon
+      { argv = [ "xwayland-satellite" ]; } # X11 应用兼容
+      # 可选：纯色背景，需要 home.packages 里加 swaybg
+      # { argv = [ "swaybg" "-c" "#1e1e2e" ]; }
+    ];
+
+    binds = {
+      # ---- 启动程序 ----
+      "Mod+T".action.spawn = "alacritty";                 # 终端
+      "Mod+D".action.spawn = "fuzzel";                    # 应用启动器
+      "Super+Alt+L".action.spawn = "swaylock";            # 锁屏
+      "Mod+Shift+Slash".action.show-hotkey-overlay = []; # 快捷键提示
+
+      # ---- 窗口/退出 ----
+      "Mod+Q".action.close-window = [];
+      "Mod+Shift+E".action.quit = [];
+      "Mod+O".action.toggle-overview = [];
+
+      # ---- 焦点移动 ----
+      "Mod+Left".action.focus-column-left = [];
+      "Mod+Right".action.focus-column-right = [];
+      "Mod+Up".action.focus-window-up = [];
+      "Mod+Down".action.focus-window-down = [];
+      "Mod+H".action.focus-column-left = [];
+      "Mod+L".action.focus-column-right = [];
+      "Mod+K".action.focus-window-up = [];
+      "Mod+J".action.focus-window-down = [];
+
+      # ---- 移动窗口 ----
+      "Mod+Ctrl+Left".action.move-column-left = [];
+      "Mod+Ctrl+Right".action.move-column-right = [];
+      "Mod+Ctrl+Up".action.move-window-up = [];
+      "Mod+Ctrl+Down".action.move-window-down = [];
+
+      # ---- workspace ----
+      "Mod+U".action.focus-workspace-down = [];
+      "Mod+I".action.focus-workspace-up = [];
+      "Mod+Ctrl+U".action.move-column-to-workspace-down = [];
+      "Mod+Ctrl+I".action.move-column-to-workspace-up = [];
+      "Mod+1".action.focus-workspace = 1;
+      "Mod+2".action.focus-workspace = 2;
+      "Mod+3".action.focus-workspace = 3;
+      "Mod+4".action.focus-workspace = 4;
+      "Mod+5".action.focus-workspace = 5;
+      "Mod+6".action.focus-workspace = 6;
+      "Mod+7".action.focus-workspace = 7;
+      "Mod+8".action.focus-workspace = 8;
+      "Mod+9".action.focus-workspace = 9;
+
+      # ---- 布局 ----
+      "Mod+F".action.maximize-column = [];
+      "Mod+Shift+F".action.fullscreen-window = [];
+      "Mod+V".action.toggle-window-floating = [];
+      "Mod+R".action.switch-preset-column-width = [];
+      "Mod+Minus".action.set-column-width = "-10%";
+      "Mod+Equal".action.set-column-width = "+10%";
+
+      # ---- 截图 ----
+      "Print".action.screenshot = [];
+      "Ctrl+Print".action.screenshot-screen = [];
+      "Alt+Print".action.screenshot-window = [];
+
+      # ---- 电源 ----
+      "Mod+Shift+P".action.power-off-monitors = [];
+    };
+  };
+  # 配套工具
+  programs.alacritty.enable = true;
+  programs.fuzzel.enable = true;
+  programs.swaylock.enable = true;
+  programs.waybar.enable = true;
+  services.mako.enable = true;
+  services.swayidle.enable = true;
+}
+
