@@ -13,6 +13,7 @@
       { argv = [ "waybar" ]; }             # 状态栏
       { argv = [ "mako" ]; }               # 通知 daemon
       { argv = [ "xwayland-satellite" ]; } # X11 应用兼容
+      { argv = [ "fcitx5" ]; }
       # 可选：纯色背景，需要 home.packages 里加 swaybg
       # { argv = [ "swaybg" "-c" "#1e1e2e" ]; }
     ];
@@ -97,5 +98,22 @@
   programs.waybar.enable = true;
   services.mako.enable = true;
   services.swayidle.enable = true;
+
+  gtk = {
+    enable = true;
+    gtk2 = {
+      enable = true;
+      # gtk2 只有 X11（走 xwayland），没有 wayland im module，继续用 fcitx
+      extraConfig = ''gtk-im-module="fcitx"'';
+    };
+    gtk3.extraConfig.gtk-im-module = "wayland";
+    gtk4.extraConfig.gtk-im-module = "wayland";
+  };
+
+  # Rime 雾凇拼音：启用 rime-ice schema（默认用雾凇，而不是 luna_pinyin）
+  xdg.dataFile."fcitx5/rime/default.custom.yaml".text = ''
+    patch:
+      __include: rime_ice_suggestion:/
+  '';
 }
 

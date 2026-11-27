@@ -19,6 +19,20 @@
   i18n.defaultLocale = "zh_CN.UTF-8";
   i18n.extraLocaleSettings = { LC_TIME = "zh_CN.UTF-8"; };
 
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5 = {
+      addons = with pkgs; [
+        (fcitx5-rime.override {
+          # rime-data 提供基础 schema，rime-ice 就是雾凇拼音（全拼/双拼）
+          rimeDataPkgs = [ rime-data rime-ice ];
+        })
+      ];
+      waylandFrontend = true;
+    };
+  };
+
   # 只放系统层面工具，用户 dotfile 工具全在 HM
   environment.systemPackages = with pkgs; [
     git vim wget curl htop tmux
