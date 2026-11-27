@@ -13,12 +13,31 @@
   outputs = { self, nixpkgs, home-manager, pi, niri, ... }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
+
+      # 国内直连 github.com 会超时，把所有 GitHub 下载改道走 gh-proxy 代理
+      # （也可换成 ghfast.top / gh-proxy.net 等）
+      ghProxy = "https://gh-proxy.com/";
+      rewriteURL = url:
+        let
+          isGitHub =
+            builtins.match "https://github\\.com/.*" url != null
+            || builtins.match "https://raw\\.githubusercontent\\.com/.*" url != null
+            || builtins.match "https://codeload\\.github\\.com/.*" url != null
+            || builtins.match "https://objects\\.githubusercontent\\.com/.*" url != null
+            || builtins.match "https://api\\.github\\.com/.*" url != null;
+        in
+        if isGitHub then ghProxy + url else url;
+
+      pkgs = import nixpkgs {
+        inherit system;
+        config.rewriteURL = rewriteURL;
+      };
     in
     {
       # ---------- 系统 ----------
       nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = { inherit rewriteURL; };
         modules = [
           ./hosts/laptop
           ./modules/common.nix

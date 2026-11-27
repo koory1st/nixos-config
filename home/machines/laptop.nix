@@ -78,7 +78,20 @@
     };
   };
   # 配套工具
-  programs.alacritty.enable = true;
+  programs.alacritty = {
+    enable = true;
+    settings = {
+      font = {
+        size = 12.0;
+        # 必须显式指定等宽字体：当前系统缺 DejaVu Sans Mono，
+        # 默认的 "monospace" 会回退到 Noto Sans CJK（比例字体），
+        # 导致字母间距塌陷/重叠。用 Nerd Font 的 Mono 变体保持严格等宽。
+        normal.family = "Hack Nerd Font Mono";
+        bold.family = "Hack Nerd Font Mono";
+        italic.family = "Hack Nerd Font Mono";
+      };
+    };
+  };
   programs.fuzzel.enable = true;
   programs.swaylock.enable = true;
   programs.waybar.enable = true;
