@@ -8,9 +8,14 @@
 
     pi.url = "github:earendil-works/pi/stable";
     niri.url = "github:sodiboo/niri-flake";
+
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, pi, niri, ... }:
+  outputs = { self, nixpkgs, home-manager, pi, niri, dms, ... }:
     let
       system = "x86_64-linux";
 
@@ -53,7 +58,7 @@
           (import ./home/machines/laptop.nix)
           niri.homeModules.niri
         ];
-        extraSpecialArgs = { inherit pi; };
+        extraSpecialArgs = { inherit pi dms; };
       };
     };
 }

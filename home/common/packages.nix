@@ -10,6 +10,7 @@
     ./ssh.nix
     ./tmux.nix
     ./pi.nix
+    ./dms.nix
   ];
 
   home.packages = with pkgs; [
