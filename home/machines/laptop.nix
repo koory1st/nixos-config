@@ -21,6 +21,10 @@
     binds = {
       # ---- 启动程序 ----
       "Mod+T".action.spawn = "alacritty";                 # 终端
+      "Mod+E" = {
+        action.spawn = [ "dfiles" ];
+        hotkey-overlay.title = "文件管理器";
+      };
       "Mod+D" = {
         action.spawn = [ "dms" "ipc" "spotlight" "toggle" ];
         hotkey-overlay.title = "应用启动器";

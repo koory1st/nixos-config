@@ -7,9 +7,12 @@
     "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
     "https://mirrors.ustc.edu.cn/nix-channels/store"
     "https://cache.nixos.org"
+    # dux 官方二进制缓存（DMS/dux-files/dux-qt-base 等）
+    "https://nix-cache.duxlabs.dev"
   ];
   nix.settings.trusted-public-keys = [
     "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
   ];
 
   # GitHub 源码/二进制下载改道 gh-proxy（国内直连超时）

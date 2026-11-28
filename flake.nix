@@ -13,9 +13,14 @@
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    dfiles = {
+      url = "github:duxlabs-dev/dux-files";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, pi, niri, dms, ... }:
+  outputs = { self, nixpkgs, home-manager, pi, niri, dms, dfiles, ... }:
     let
       system = "x86_64-linux";
 
@@ -58,7 +63,7 @@
           (import ./home/machines/laptop.nix)
           niri.homeModules.niri
         ];
-        extraSpecialArgs = { inherit pi dms; };
+        extraSpecialArgs = { inherit pi dms dfiles; };
       };
     };
 }
