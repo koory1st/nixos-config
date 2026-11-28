@@ -11,22 +11,47 @@
   programs.niri.settings = {
     input.keyboard.xkb.layout = "us";
 
-    # niri 启动时自动运行的程序（黑屏的直接原因就是少了这些 + 下面的快捷键）
+    # niri 启动时自动运行的程序
+    # （DMS 由 dms.nix 的 niri.enableSpawn 自动以 `dms run` 拉起）
     spawn-at-startup = [
-      { argv = [ "waybar" ]; }             # 状态栏
-      { argv = [ "mako" ]; }               # 通知 daemon
       { argv = [ "xwayland-satellite" ]; } # X11 应用兼容
-      { argv = [ "fcitx5" ]; }
-      # 可选：纯色背景，需要 home.packages 里加 swaybg
-      # { argv = [ "swaybg" "-c" "#1e1e2e" ]; }
+      { argv = [ "fcitx5" ]; }             # 输入法
     ];
 
     binds = {
       # ---- 启动程序 ----
       "Mod+T".action.spawn = "alacritty";                 # 终端
-      "Mod+D".action.spawn = "fuzzel";                    # 应用启动器
-      "Super+Alt+L".action.spawn = "swaylock";            # 锁屏
-      "Mod+Shift+Slash".action.show-hotkey-overlay = []; # 快捷键提示
+      "Mod+D" = {
+        action.spawn = [ "dms" "ipc" "spotlight" "toggle" ];
+        hotkey-overlay.title = "应用启动器";
+      };
+      "Super+Alt+L" = {
+        action.spawn = [ "dms" "ipc" "lock" "lock" ];
+        hotkey-overlay.title = "锁屏";
+      };
+      "Mod+Shift+Slash".action.show-hotkey-overlay = [];  # 快捷键提示
+
+      # ---- DMS 功能 ----
+      "Mod+N" = {
+        action.spawn = [ "dms" "ipc" "notifications" "toggle" ];
+        hotkey-overlay.title = "通知中心";
+      };
+      "Mod+M" = {
+        action.spawn = [ "dms" "ipc" "processlist" "toggle" ];
+        hotkey-overlay.title = "进程列表";
+      };
+      "Mod+P" = {
+        action.spawn = [ "dms" "ipc" "notepad" "toggle" ];
+        hotkey-overlay.title = "记事本";
+      };
+      "Mod+Comma" = {
+        action.spawn = [ "dms" "ipc" "settings" "toggle" ];
+        hotkey-overlay.title = "设置";
+      };
+      "Mod+X" = {
+        action.spawn = [ "dms" "ipc" "powermenu" "toggle" ];
+        hotkey-overlay.title = "电源菜单";
+      };
 
       # ---- 窗口/退出 ----
       "Mod+Q".action.close-window = [];
@@ -96,11 +121,8 @@
       };
     };
   };
-  programs.fuzzel.enable = true;
-  programs.swaylock.enable = true;
-  programs.waybar.enable = true;
-  services.mako.enable = true;
-  services.swayidle.enable = true;
+  # 以下原本由 waybar/mako/fuzzel/swaylock/swayidle 提供的功能，
+  # 现在统一由 Dux Modular Shell (DMS) 承担，不再重复安装。
 
   gtk = {
     enable = true;
