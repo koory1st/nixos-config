@@ -40,7 +40,10 @@
 
       pkgs = import nixpkgs {
         inherit system;
-        config.rewriteURL = rewriteURL;
+        config = {
+          rewriteURL = rewriteURL;
+          allowUnfree = true;   # 允许 JetBrains 等非自由软件
+        };
       };
     in
     {

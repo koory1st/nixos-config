@@ -27,6 +27,9 @@
     opencode         # 终端 AI coding agent
     firefox          # 浏览器
     clash-verge-rev  # Clash 图形客户端（代理/VPN）
+    rustup           # Rust 工具链管理器（装完跑 `rustup default stable`）
+    gcc              # 给 rustup 工具链提供 C 链接器（NixOS 上必需）
+    jetbrains.rust-rover # Rust IDE
   ];
 }
 
