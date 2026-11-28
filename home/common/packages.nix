@@ -21,6 +21,7 @@
     pnpm
     python3
     jujutsu          # jj —— git 兼容的 DVCS
+    jjui             # jj 的终端 UI（TUI）
     opencode         # 终端 AI coding agent
     firefox          # 浏览器
   ];
