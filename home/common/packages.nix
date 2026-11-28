@@ -26,6 +26,7 @@
     rtk              # pi-rtk 扩展依赖：Rust Token Killer
     opencode         # 终端 AI coding agent
     firefox          # 浏览器
+    clash-verge-rev  # Clash 图形客户端（代理/VPN）
   ];
 }
 
