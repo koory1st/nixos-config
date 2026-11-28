@@ -7,6 +7,7 @@
     ./dfiles.nix
     ./fcitx5.nix
     ./font.nix
+    ./gaming.nix
     ./git.nix
     ./jj.nix
     ./nvim.nix

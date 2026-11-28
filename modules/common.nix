@@ -17,6 +17,8 @@
 
   # GitHub 源码/二进制下载改道 gh-proxy（国内直连超时）
   nixpkgs.config.rewriteURL = rewriteURL;
+  # 允许安装非自由软件（Steam、JetBrains 等）
+  nixpkgs.config.allowUnfree = true;
 
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "zh_CN.UTF-8";

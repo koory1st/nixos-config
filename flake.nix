@@ -65,6 +65,7 @@
         modules = [
           ./hosts/laptop
           ./modules/common.nix
+          ./modules/gaming.nix
         ];
       };
 
