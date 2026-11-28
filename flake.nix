@@ -35,8 +35,19 @@
             || builtins.match "https://codeload\\.github\\.com/.*" url != null
             || builtins.match "https://objects\\.githubusercontent\\.com/.*" url != null
             || builtins.match "https://api\\.github\\.com/.*" url != null;
+          # Android Studio 等 Google 下载：edgedl.me.gvt1.com 国内不可达，改走 dl.google.com
+          isGoogleEdgedl =
+            builtins.match "https://edgedl\\.me\\.gvt1\\.com/.*" url != null;
         in
-        if isGitHub then ghProxy + url else url;
+        if isGitHub then
+          ghProxy + url
+        else if isGoogleEdgedl then
+          builtins.replaceStrings
+            [ "https://edgedl.me.gvt1.com/" ]
+            [ "https://dl.google.com/dl/" ]
+            url
+        else
+          url;
 
       pkgs = import nixpkgs {
         inherit system;
