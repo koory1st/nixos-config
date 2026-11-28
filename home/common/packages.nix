@@ -15,6 +15,7 @@
     ./tmux.nix
     ./pi.nix
     ./dms.nix
+    ./zed.nix
   ];
 
   home.packages = with pkgs; [
