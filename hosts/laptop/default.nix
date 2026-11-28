@@ -6,6 +6,7 @@
     ../../modules/users.nix
     ../../modules/ssh.nix
     ../../modules/samba.nix
+    ../../modules/power.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";

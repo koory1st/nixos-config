@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    tlp # 笔记本电源管理
     xwayland-satellite
   ];   
   programs.niri.enable = true;
