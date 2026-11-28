@@ -33,6 +33,9 @@
   hardware.bluetooth.enable = true;      # 无 UI 也可用
   hardware.graphics.enable = true;
 
+  # 电池信息：UPower 提供 org.freedesktop.UPower，DMS 的电池 widget 靠它
+  services.upower.enable = true;
+
   # 音频：PipeWire 作为声音服务器（同时提供 ALSA / PulseAudio 兼容）
   # 扬声器和麦克风都需要它，之前没配导致音频完全不可用
   security.rtkit.enable = true;
