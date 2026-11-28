@@ -123,22 +123,8 @@
   };
   # 以下原本由 waybar/mako/fuzzel/swaylock/swayidle 提供的功能，
   # 现在统一由 Dux Modular Shell (DMS) 承担，不再重复安装。
-
-  gtk = {
-    enable = true;
-    gtk2 = {
-      enable = true;
-      # gtk2 只有 X11（走 xwayland），没有 wayland im module，继续用 fcitx
-      extraConfig = ''gtk-im-module="fcitx"'';
-    };
-    gtk3.extraConfig.gtk-im-module = "wayland";
-    gtk4.extraConfig.gtk-im-module = "wayland";
-  };
-
-  # Rime 雾凇拼音：启用 rime-ice schema（默认用雾凇，而不是 luna_pinyin）
-  xdg.dataFile."fcitx5/rime/default.custom.yaml".text = ''
-    patch:
-      __include: rime_ice_suggestion:/
-  '';
+  #
+  # fcitx5（含 rime、macOS 皮肤）和 GTK im-module 已移到
+  # home/common/fcitx5.nix，用 Home Manager 的 i18n.inputMethod 管理。
 }
 
