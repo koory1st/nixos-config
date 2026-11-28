@@ -18,6 +18,7 @@
     ./zed.nix
     ./obsidian.nix
     ./starship.nix
+    ./television.nix
   ];
 
   home.packages = with pkgs; [
