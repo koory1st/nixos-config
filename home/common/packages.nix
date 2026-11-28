@@ -16,6 +16,8 @@
     ./pi.nix
     ./dms.nix
     ./zed.nix
+    ./obsidian.nix
+    ./starship.nix
   ];
 
   home.packages = with pkgs; [
