@@ -33,6 +33,17 @@
   hardware.bluetooth.enable = true;      # 无 UI 也可用
   hardware.graphics.enable = true;
 
+  # 音频：PipeWire 作为声音服务器（同时提供 ALSA / PulseAudio 兼容）
+  # 扬声器和麦克风都需要它，之前没配导致音频完全不可用
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    audio.enable = true;      # 主声音服务器
+    alsa.enable = true;       # ALSA 兼容（老应用）
+    alsa.support32Bit = true; # 32 位应用
+    pulse.enable = true;      # PulseAudio 兼容（Firefox 等）
+  };
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
