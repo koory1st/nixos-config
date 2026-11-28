@@ -23,6 +23,7 @@
     python3
     jujutsu          # jj —— git 兼容的 DVCS
     jjui             # jj 的终端 UI（TUI）
+    rtk              # pi-rtk 扩展依赖：Rust Token Killer
     opencode         # 终端 AI coding agent
     firefox          # 浏览器
   ];
