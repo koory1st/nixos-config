@@ -17,6 +17,7 @@
     ./dms.nix
     ./zed.nix
     ./obsidian.nix
+    ./zoxide.nix
     ./starship.nix
     ./television.nix
     ./niri-style.nix
