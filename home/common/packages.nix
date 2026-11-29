@@ -19,6 +19,7 @@
     ./obsidian.nix
     ./starship.nix
     ./television.nix
+    ./niri-style.nix
   ];
 
   home.packages = with pkgs; [

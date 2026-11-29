@@ -27,6 +27,7 @@ in
 
     # niri 启动时自动拉起 DMS
     niri.enableSpawn = true;
+    niri.includes.override = false;
     # 不启用 enableKeybinds：它会覆盖 ~/.config/niri/config.kdl，
     # 与 machines/laptop.nix 里已有的自定义键位冲突。
     # 需要 DMS 预设键位时再手动打开，或参考 Keybinds & IPC 文档自行配置。
