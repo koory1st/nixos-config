@@ -4,6 +4,7 @@
     ./hardware.nix
     ./network.nix
     ../../modules/users.nix
+    ../../modules/clash-verge.nix
     ../../modules/ssh.nix
     ../../modules/samba.nix
     ../../modules/power.nix
