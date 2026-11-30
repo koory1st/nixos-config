@@ -8,6 +8,7 @@
     ../../modules/ssh.nix
     ../../modules/samba.nix
     ../../modules/power.nix
+    ../../modules/nvidia.nix
     ../../modules/kanata.nix
   ];
 
