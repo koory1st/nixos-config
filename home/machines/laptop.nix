@@ -34,6 +34,12 @@
       };
       "Mod+Shift+Slash".action.show-hotkey-overlay = [];  # 快捷键提示
 
+      # ---- Home Row Mods ----
+      "Mod+Shift+H" = {
+        action.spawn = [ "hrm-toggle" ];
+        hotkey-overlay.title = "切换 Home Row Mods";
+      };
+
       # ---- DMS 功能 ----
       "Mod+N" = {
         action.spawn = [ "dms" "ipc" "notifications" "toggle" ];

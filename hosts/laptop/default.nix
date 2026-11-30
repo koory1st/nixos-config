@@ -8,6 +8,7 @@
     ../../modules/ssh.nix
     ../../modules/samba.nix
     ../../modules/power.nix
+    ../../modules/kanata.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";

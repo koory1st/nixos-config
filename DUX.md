@@ -54,6 +54,21 @@
 | `Mod + Shift + E` | 退出 niri |
 | `Mod + Shift + P` | 关闭显示器电源 |
 
+### Home Row Mods
+
+| 按键 | 功能 |
+|------|------|
+| `CapsLock` | 开启/关闭 Home Row Mods |
+| `Mod + Shift + H` | 同上，并弹出 DMS 通知 |
+
+Home Row Mods 由 kanata 实现，配置在 `modules/kanata/homerow.kbd`（系统侧）：
+
+- `a/s/d/f` = Super/Alt/Ctrl/Shift，`j/k/l/;` = Shift/Ctrl/Alt/Super
+- 默认开启；关闭后 home row 恢复普通字母，两个开关仍可用
+- 修饰键只在按住时生效，轻按仍是字母；连续快速输入时会临时让位给普通按键
+- 改 `.kbd` 或系统模块后要 `nrs`；改快捷键/脚本后要 `hms`
+- 想彻底停用：`sudo systemctl stop kanata-hrm.service`；恢复：`sudo systemctl start kanata-hrm.service`
+
 > 想改这些键，编辑 `home/machines/laptop.nix` 后运行 `home-manager switch --flake .#laptop`。
 
 ---

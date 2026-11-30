@@ -18,7 +18,8 @@
 - `flake.nix`：唯一入口，定义 `nixosConfigurations.laptop` 和 `homeConfigurations.laptop`
 - `flake.lock`：锁定所有输入版本
 - `hosts/laptop/`：系统侧（硬件、网络）
-- `modules/`：系统侧通用模块（音频、电池、用户、SSH 等）
+- `modules/`：系统侧通用模块（音频、电池、用户、SSH、kanata 等）
+  - `modules/kanata/homerow.kbd`：Home Row Mods 的 kanata 配置
 - `home/`：Home Manager 配置
   - `home/common/`：通用模块（dms、dfiles、fcitx5、fish、nvim 等）
   - `home/machines/laptop.nix`：本机桌面/键位配置
@@ -177,5 +178,6 @@ systemd-boot 启动菜单里也能选旧 generation。`modules/common.nix` 已�
 - **`~/.pi` 不在仓库里**：pi 的 API key、session、扩展都不由 Home Manager 接管，重装前如需保留请单独备份。装扩展用 `pi install npm:pi-code` 或 `pi install git:...`。
 - **pi-rtk 扩展**依赖 `rtk` 二进制，已加入 `home/common/packages.nix`。
 - **DMS 键位**见 `DUX.md`；文件管理器是 `Mod+E`，启动器 `Mod+D`，锁屏 `Super+Alt+L`。
+- **Home Row Mods** 默认开启，`CapsLock` 或 `Mod+Shift+H` 可切换；服务在系统侧（`modules/kanata.nix`），脚本和快捷键在用户侧（`home/common/kanata.nix`、`home/machines/laptop.nix`）。
 - **ssh/fail2ban**：`modules/ssh.nix` 已启用（允许密码登录、禁 root）；`modules/users.nix` 里 authorized key 目前是注释占位，按需填。
 - **添加新机器**：新建 `hosts/<name>/` 与 `home/machines/<name>.nix`，在 `flake.nix` 增加对应 `nixosConfigurations.<name>` 和 `homeConfigurations.<name>`，并让 `hostname` 与输出名一致，`nrs`/`hms` 才能继续通用。

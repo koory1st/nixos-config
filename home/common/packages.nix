@@ -24,6 +24,7 @@
     ./starship.nix
     ./television.nix
     ./niri-style.nix
+    ./kanata.nix
   ];
 
   home.packages = with pkgs; [
