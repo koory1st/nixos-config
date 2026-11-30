@@ -19,7 +19,7 @@
 
     binds = {
       # ---- 启动程序 ----
-      "Mod+T".action.spawn = "alacritty";                 # 终端
+      "Mod+T".action.spawn = "ghostty";                   # 终端
       "Mod+E" = {
         action.spawn = [ "dfiles" ];
         hotkey-overlay.title = "文件管理器";
@@ -113,21 +113,6 @@
 
       # ---- 电源 ----
       "Mod+Shift+P".action.power-off-monitors = [];
-    };
-  };
-  # 配套工具
-  programs.alacritty = {
-    enable = true;
-    settings = {
-      font = {
-        size = 12.0;
-        # 必须显式指定等宽字体：当前系统缺 DejaVu Sans Mono，
-        # 默认的 "monospace" 会回退到 Noto Sans CJK（比例字体），
-        # 导致字母间距塌陷/重叠。用 Nerd Font 的 Mono 变体保持严格等宽。
-        normal.family = "Hack Nerd Font Mono";
-        bold.family = "Hack Nerd Font Mono";
-        italic.family = "Hack Nerd Font Mono";
-      };
     };
   };
   # 以下原本由 waybar/mako/fuzzel/swaylock/swayidle 提供的功能，

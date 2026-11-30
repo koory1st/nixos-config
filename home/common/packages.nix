@@ -3,6 +3,7 @@
   imports = [
     ./android.nix
     ./fish.nix
+    ./ghostty.nix
     ./eza.nix
     ./fzf.nix
     ./direnv.nix
@@ -38,7 +39,6 @@
     jjui             # jj 的终端 UI（TUI）
     rtk              # pi-rtk 扩展依赖：Rust Token Killer
     opencode         # 终端 AI coding agent
-    ghostty          # 终端模拟器
     firefox          # 浏览器
     google-chrome    # Chrome 浏览器
     onlyoffice-desktopeditors # ONLYOFFICE 桌面办公套件（文档/表格/演示）
