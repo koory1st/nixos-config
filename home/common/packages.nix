@@ -11,6 +11,7 @@
     ./font.nix
     ./gaming.nix
     ./git.nix
+    ./delta.nix
     ./jj.nix
     ./nvim.nix
     ./ssh.nix
@@ -27,6 +28,7 @@
 
   home.packages = with pkgs; [
     ripgrep fd jq yq tree unzip
+    glow             # 终端 Markdown 渲染器
     btop
     nodejs_26        # 全局默认 node，项目里由 direnv 覆盖
     pnpm
