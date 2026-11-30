@@ -2,6 +2,9 @@
 {
   programs.fish = {
     enable = true;
+    shellInit = ''
+      set -g fish_greeting ""
+    '';
     shellAliases = {
       gs = "git status";
       nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname)";
