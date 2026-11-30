@@ -34,6 +34,7 @@
 | `Mod + N` | 通知中心 |
 | `Mod + M` | 进程列表 / 系统监控 |
 | `Mod + P` | 记事本（notepad） |
+| `Ctrl + Shift + V` | 剪贴板历史 |
 | `Mod + Comma` | 设置 |
 | `Mod + X` | 电源菜单 |
 | `Mod + Shift + Slash` | 快捷键提示 |

@@ -53,6 +53,10 @@
         action.spawn = [ "dms" "ipc" "notepad" "toggle" ];
         hotkey-overlay.title = "记事本";
       };
+      "Ctrl+Shift+V" = {
+        action.spawn = [ "dms" "ipc" "clipboard" "toggle" ];
+        hotkey-overlay.title = "剪贴板历史";
+      };
       "Mod+Comma" = {
         action.spawn = [ "dms" "ipc" "settings" "toggle" ];
         hotkey-overlay.title = "设置";
