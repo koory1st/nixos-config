@@ -3,7 +3,6 @@
   programs.fish = {
     enable = true;
     shellAliases = {
-      ll = "ls -l";
       gs = "git status";
       nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname)";
       hms = "home-manager switch -b bak --flake ~/nixos-config#$(hostname)";

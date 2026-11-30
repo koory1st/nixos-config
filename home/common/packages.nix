@@ -3,6 +3,7 @@
   imports = [
     ./android.nix
     ./fish.nix
+    ./eza.nix
     ./direnv.nix
     ./dfiles.nix
     ./fcitx5.nix
