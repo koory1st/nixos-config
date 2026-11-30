@@ -4,6 +4,7 @@
     ./android.nix
     ./fish.nix
     ./eza.nix
+    ./fzf.nix
     ./direnv.nix
     ./dfiles.nix
     ./fcitx5.nix
