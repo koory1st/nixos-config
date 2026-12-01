@@ -53,7 +53,7 @@
         action.spawn = [ "dms" "ipc" "notepad" "toggle" ];
         hotkey-overlay.title = "记事本";
       };
-      "Ctrl+Shift+V" = {
+      "Ctrl+Alt+V" = {
         action.spawn = [ "dms" "ipc" "clipboard" "toggle" ];
         hotkey-overlay.title = "剪贴板历史";
       };
