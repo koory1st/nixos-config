@@ -66,6 +66,30 @@
         hotkey-overlay.title = "电源菜单";
       };
 
+      # ---- 媒体/音量 (顶部功能键) ----
+      "XF86AudioRaiseVolume" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "audio" "increment" "5" ];
+      };
+      "XF86AudioLowerVolume" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "audio" "decrement" "5" ];
+      };
+      "XF86AudioMute" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "audio" "mute" ];
+      };
+      "XF86AudioMicMute" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "audio" "micmute" ];
+      };
+
+      # ---- ROG 眼睛键 (XF86Launch1) ----
+      "XF86Launch1" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "control-center" "toggle" ];
+      };
+
       # ---- 窗口/退出 ----
       "Mod+Q".action.close-window = [];
       "Mod+Shift+E".action.quit = [];
