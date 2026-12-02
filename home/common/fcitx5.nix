@@ -45,6 +45,17 @@ in
   # fcitx5 模块会写 gtk 的 im-module 配置，需要打开 gtk 开关
   gtk.enable = true;
 
+  # niri-session reaches graphical-session.target before Niri has created its
+  # Wayland socket. Disable both early launchers provided by Home Manager and
+  # the fcitx5 package; Niri's spawn-at-startup is the single launcher and runs
+  # after the compositor is ready. Otherwise the first fcitx5 instance loses
+  # its Wayland connection and prevents Niri's instance from replacing it.
+  systemd.user.services.fcitx5-daemon.Install.WantedBy = lib.mkForce [ ];
+  xdg.configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
+    [Desktop Entry]
+    Hidden=true
+  '';
+
   # 经典用户界面主题：固定 macOS 12 深色。
   # 注意：不用 settings.addons，因为那会把整个 ~/.config/fcitx5 变成
   # 只读的 linkFarm，导致 fcitx5 无法写 profile/notifications 等运行时文件。
