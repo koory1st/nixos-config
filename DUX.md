@@ -43,7 +43,7 @@
 
 | 按键 | 功能 |
 |------|------|
-| `Mod + T` | 终端（alacritty） |
+| `Mod + T` | 终端（Alacritty） |
 | `Mod + Q` | 关闭窗口 |
 | `Mod + O` | niri overview |
 | `Mod + V` | 浮动窗口切换 |

@@ -1,0 +1,14 @@
+{ pkgs, ... }:
+{
+  programs.alacritty = {
+    enable = true;
+    settings = {
+      font = {
+        normal.family = "Hack Nerd Font Mono";
+        size = 12;
+      };
+    };
+  };
+
+
+}
