@@ -83,6 +83,14 @@
         "allow-when-locked" = true;
         action.spawn = [ "dms" "ipc" "audio" "micmute" ];
       };
+      "XF86MonBrightnessUp" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "brightness" "increment" "5" ];
+      };
+      "XF86MonBrightnessDown" = {
+        "allow-when-locked" = true;
+        action.spawn = [ "dms" "ipc" "brightness" "decrement" "5" ];
+      };
 
       # ---- ROG 眼睛键 (XF86Launch1) ----
       "XF86Launch1" = {
@@ -138,6 +146,8 @@
       "Print".action.screenshot = [];
       "Ctrl+Print".action.screenshot-screen = [];
       "Alt+Print".action.screenshot-window = [];
+      "XF86SelectiveScreenshot".action.screenshot = [];
+      "Mod+Shift+S".action.screenshot = [];
 
       # ---- 电源 ----
       "Mod+Shift+P".action.power-off-monitors = [];
