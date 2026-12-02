@@ -4,6 +4,15 @@
     xwayland-satellite
   ];   
   programs.niri.enable = true;
+
+  # Niri 重启时，D-Bus 可能在新的 Wayland socket 就绪前拉起 GNOME Portal。
+  # 后者初始化失败后会退化成 settings-only，导致 OBS 无法打开屏幕采集选择器。
+  xdg.configFile."systemd/user/xdg-desktop-portal-gnome.service.d/niri.conf".text = ''
+    [Unit]
+    After=niri.service
+    PartOf=niri.service
+  '';
+
   # niri-flake 自带的 niri-stable 是 25.08，不支持 DMS 需要的
   # `include` 配置语法，这里改用 nixpkgs 里更新的 niri（26.04）。
   programs.niri.package = pkgs.niri;
