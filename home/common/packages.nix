@@ -27,6 +27,7 @@
     ./television.nix
     ./niri-style.nix
     ./kanata.nix
+    ./herdr.nix
   ];
 
   home.packages = with pkgs; [
