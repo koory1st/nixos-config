@@ -33,6 +33,7 @@
     ripgrep fd jq yq tree unzip
     glow             # 终端 Markdown 渲染器
     btop
+    yazi             # 终端文件管理器
     nodejs_26        # 全局默认 node，项目里由 direnv 覆盖
     pnpm
     python3
