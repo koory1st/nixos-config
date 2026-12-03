@@ -19,6 +19,28 @@
   programs.niri.settings = {
     input.keyboard.xkb.layout = "us";
 
+    # 4 个固定工作区；未分配到固定工作区的窗口仍可使用动态工作区。
+    workspaces = {
+      "1" = { };
+      "2" = { };
+      "3" = { };
+      "4" = { };
+    };
+
+    window-rules = [
+      {
+        matches = [
+          { app-id = "^firefox$"; }
+          { app-id = "^google-chrome$"; }
+        ];
+        open-on-workspace = "2";
+      }
+      {
+        matches = [{ app-id = "^clash-verge$"; }];
+        open-on-workspace = "3";
+      }
+    ];
+
     # niri 启动时自动运行的程序
     # （DMS 由 dms.nix 的 niri.enableSpawn 自动以 `dms run` 拉起）
     spawn-at-startup = [
