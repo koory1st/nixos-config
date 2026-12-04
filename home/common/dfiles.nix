@@ -23,6 +23,15 @@ in
     "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
   };
 
+  # 只更新视频格式，保留 mimeapps.list 中已有的浏览器等默认应用设置。
+  home.activation.setVlcVideoDefaults = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    for mimeType in \
+      video/mp4 video/x-matroska video/webm video/mpeg video/quicktime \
+      video/x-msvideo video/x-flv video/3gpp video/3gpp2 video/mp2t video/x-m4v; do
+      run ${pkgs.xdg-utils}/bin/xdg-mime default vlc.desktop "$mimeType"
+    done
+  '';
+
   programs.dux-files = {
     enable = true;
     package = dux-files;
