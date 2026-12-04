@@ -141,8 +141,8 @@
       "Mod+Down".action.focus-window-down = [];
       "Mod+H".action.focus-column-left = [];
       "Mod+L".action.focus-column-right = [];
-      "Mod+K".action.focus-window-up = [];
-      "Mod+J".action.focus-window-down = [];
+      "Mod+K".action.focus-workspace-up = [];
+      "Mod+J".action.focus-workspace-down = [];
 
       # ---- 移动窗口 ----
       "Mod+Ctrl+Left".action.move-column-left = [];
@@ -164,6 +164,15 @@
       "Mod+7".action.focus-workspace = 7;
       "Mod+8".action.focus-workspace = 8;
       "Mod+9".action.focus-workspace = 9;
+      "Mod+Shift+1".action.move-window-to-workspace = 1;
+      "Mod+Shift+2".action.move-window-to-workspace = 2;
+      "Mod+Shift+3".action.move-window-to-workspace = 3;
+      "Mod+Shift+4".action.move-window-to-workspace = 4;
+      "Mod+Shift+5".action.move-window-to-workspace = 5;
+      "Mod+Shift+6".action.move-window-to-workspace = 6;
+      "Mod+Shift+7".action.move-window-to-workspace = 7;
+      "Mod+Shift+8".action.move-window-to-workspace = 8;
+      "Mod+Shift+9".action.move-window-to-workspace = 9;
 
       # ---- 布局 ----
       "Mod+F".action.maximize-column = [];
