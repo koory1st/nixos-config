@@ -47,6 +47,7 @@
     onlyoffice-desktopeditors # ONLYOFFICE 桌面办公套件（文档/表格/演示）
     obs-studio       # OBS 屏幕录制与直播
     vlc              # VLC 视频播放器
+    localsend        # 局域网文件传输
     rustup           # Rust 工具链管理器（装完跑 `rustup default stable`）
     gcc              # 给 rustup 工具链提供 C 链接器（NixOS 上必需）
     jetbrains.rust-rover # Rust IDE
