@@ -10,6 +10,7 @@
     ../../modules/power.nix
     ../../modules/nvidia.nix
     ../../modules/kanata.nix
+    ../../modules/android.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
