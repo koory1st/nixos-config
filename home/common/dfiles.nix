@@ -16,6 +16,10 @@ in
 {
   imports = [ dfiles.homeModules.dux-files ];
 
+  # Chrome 等应用通过 Secret portal 使用系统密钥环；仅启动 keyring 守护进程
+  # 还不够，还要把它的 portal 定义加入 NIX_XDG_DESKTOP_PORTAL_DIR。
+  xdg.portal.extraPortals = [ pkgs.gnome-keyring ];
+
   xdg.portal.config.niri = {
     default = [ "gnome" "gtk" ];
     "org.freedesktop.impl.portal.Access" = "gtk";

@@ -9,5 +9,10 @@
       alias.st = "status";
     };
   };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+  };
 }
 

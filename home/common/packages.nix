@@ -43,6 +43,9 @@
     jjui             # jj 的终端 UI（TUI）
     rtk              # pi-rtk 扩展依赖：Rust Token Killer
     opencode         # 终端 AI coding agent
+    gh               # GitHub 官方 CLI
+    wl-clipboard     # gh 等 CLI 通过 wl-copy/wl-paste 使用 Wayland 剪贴板
+    xdg-utils        # 提供 xdg-open，让 CLI 能打开浏览器和文件
     firefox          # 浏览器
     google-chrome    # Chrome 浏览器
     onlyoffice-desktopeditors # ONLYOFFICE 桌面办公套件（文档/表格/演示）
