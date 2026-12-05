@@ -175,8 +175,32 @@ niri validate -c ~/.config/niri/config.kdl
   - `~/.config/dms/clsettings.json`（剪贴板）
   - `~/.local/state/dms/session.json`（运行时状态）
 
-> 如果用 home-manager 管理 settings，GUI 里会显示「只读」。本仓库目前
-> **没有** 在 `dms.nix` 里声明 settings，所以你在 GUI 里的修改会直接持久化。
+> `settings.json` 由 `home/common/dms.nix` 声明管理，因此 DMS 设置界面显示为
+> **只读**。修改该 Nix 文件后运行 `hms` 应用，不要在 GUI 中临时修改。
+
+### 空闲、屏保、锁屏与睡眠
+
+当前策略（AC = 接通电源）：
+
+| 项目 | AC | 电池 |
+|------|----|------|
+| 空闲后进入锁屏（兼作屏保） | 5 分钟 | 5 分钟 |
+| 锁屏后关闭显示器 | 1 分钟 | 1 分钟 |
+| 空闲后挂起系统 | 30 分钟 | 15 分钟 |
+| 挂起后的行为 | 保持挂起 | 30 分钟后转休眠 |
+
+锁屏前有 5 秒淡出宽限，期间移动鼠标或按键可取消。手动挂起和合盖挂起前也会先锁屏。
+时间值在 `home/common/dms.nix` 中以秒为单位设置；电池模式的
+`HibernateDelaySec = "30min"` 位于 `modules/power.nix`。
+
+修改后运行：
+
+```sh
+hms
+```
+
+立即手动锁屏：`Super + Alt + L`。如果正在播放视频或全屏演示，应用可以通过
+Wayland idle inhibitor 暂时阻止空闲锁屏；也可在控制中心切换「保持唤醒」。
 
 ---
 
