@@ -22,6 +22,7 @@
     ./dms.nix
     ./zed.nix
     ./obsidian.nix
+    ./orca.nix
     ./zoxide.nix
     ./starship.nix
     ./television.nix
