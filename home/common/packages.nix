@@ -31,6 +31,11 @@
     ./herdr.nix
   ];
 
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "dev.warp.Warp.desktop" ];
+  };
+
   home.packages = with pkgs; [
     ripgrep fd jq yq tree unzip
     glow             # 终端 Markdown 渲染器

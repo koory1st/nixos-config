@@ -50,7 +50,7 @@
 
     binds = {
       # ---- 启动程序 ----
-      "Mod+T".action.spawn = "alacritty";                 # 终端
+      "Mod+T".action.spawn = "warp-terminal";             # 终端
       "Mod+E" = {
         action.spawn = [ "dfiles" ];
         hotkey-overlay.title = "文件管理器";
