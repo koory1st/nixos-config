@@ -2,12 +2,13 @@
 {
   programs.niri.settings = {
     layout = {
-      gaps = 12;
+      # 紧凑布局：减小窗口之间以及工作区边缘的留白。
+      gaps = 4;
       background-color = "#181825";
       focus-ring.enable = false;
       border = {
         enable = true;
-        width = 2;
+        width = 1;
         active.color = "#89b4fa";
         inactive.color = "#313244";
         urgent.color = "#f38ba8";
