@@ -43,6 +43,7 @@
     jjui             # jj 的终端 UI（TUI）
     rtk              # pi-rtk 扩展依赖：Rust Token Killer
     opencode         # 终端 AI coding agent
+    warp-terminal    # Warp AI 终端
     gh               # GitHub 官方 CLI
     wl-clipboard     # gh 等 CLI 通过 wl-copy/wl-paste 使用 Wayland 剪贴板
     xdg-utils        # 提供 xdg-open，让 CLI 能打开浏览器和文件
